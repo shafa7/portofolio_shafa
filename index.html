@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fathima Shafa - Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Typed.js -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: rgb(1, 1, 27);
+        color: white;
+        line-height: 1.6;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: rgb(18, 18, 62);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: white;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links button {
+        background: none;
+        border: none;
+        color: #d1d5db;
+        cursor: pointer;
+        transition: color 0.3s;
+        font-family: inherit;
+        font-size: 1rem;
+      }
+
+      .nav-links button:hover {
+        color: white;
+      }
+
+      /* Container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      /* Sections */
+      section {
+        padding: 5rem 0;
+      }
+
+      /* Hero Section */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 5rem;
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .hero-text {
+        text-align: left;
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: normal;
+        line-height: 1.2;
+        margin-bottom: 3rem;
+      }
+
+      .hero-title .name {
+        color: rgb(149, 72, 222);
+        font-weight: 500;
+      }
+
+      .hero-title .typed-text {
+        color: rgb(170, 107, 228);
+        font-weight: 500;
+      }
+
+      .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 3rem;
+      }
+
+      .btn {
+        padding: 0.75rem 2rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s;
+        text-align: center;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background-color: #2563eb;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: #1d4ed8;
+      }
+
+      .btn-outline {
+        border: 2px solid #2563eb;
+        color: #2563eb;
+      }
+
+      .btn-outline:hover {
+        background-color: #2563eb;
+        color: white;
+      }
+
+      .hero-image {
+        display: flex;
+        justify-content: center;
+      }
+
+      .hero-image img {
+        width: 80%;
+        height: auto;
+      }
+
+      /* About Section */
+      #about {
+        background-color: rgba(1, 1, 27, 0.8);
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .about-text {
+        font-size: 1.125rem;
+        color: #d1d5db;
+        line-height: 1.8;
+      }
+
+      .about-image {
+        display: flex;
+        justify-content: center;
+      }
+
+      .about-image img {
+        width: 320px;
+        height: 320px;
+        object-fit: cover;
+        border-radius: 0.5rem;
+      }
+
+      /* Experience Section */
+      #experience {
+        background-color: rgb(1, 1, 27);
+      }
+
+      .experience-card {
+        background-color: #374151;
+        padding: 2rem;
+        border-radius: 0.5rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .experience-card h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .experience-card .company {
+        color: #d1d5db;
+        margin-bottom: 0.5rem;
+      }
+
+      .experience-card .description {
+        color: #d1d5db;
+      }
+
+      /* Skills Section */
+      #skills {
+        background-color: rgba(1, 1, 27, 0.8);
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 2rem;
+      }
+
+      .skill-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem;
+        background-color: #374151;
+        border-radius: 0.5rem;
+        transition: all 0.3s;
+      }
+
+      .skill-card:hover {
+        background-color: #4b5563;
+      }
+
+      .skill-card i {
+        font-size: 2.5rem;
+        color: #d1d5db;
+        margin-bottom: 1rem;
+        transition: color 0.3s;
+      }
+
+      .skill-card:hover i {
+        color: white;
+      }
+
+      .skill-card span {
+        color: #d1d5db;
+        font-weight: 500;
+        text-align: center;
+        transition: color 0.3s;
+      }
+
+      .skill-card:hover span {
+        color: white;
+      }
+
+      /* Projects Section */
+      #projects {
+        background-color: rgb(1, 1, 27);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .project-card {
+        background-color: #374151;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        transition: transform 0.3s;
+        cursor: pointer;
+      }
+
+      .project-card:hover {
+        transform: scale(1.05);
+      }
+
+      .project-image {
+        aspect-ratio: 16/9;
+        overflow: hidden;
+      }
+
+      .project-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+      }
+
+      .project-card:hover .project-image img {
+        transform: scale(1.1);
+      }
+
+      .project-content {
+        padding: 1.5rem;
+      }
+
+      .project-content h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .project-content p {
+        color: #d1d5db;
+        margin-bottom: 1rem;
+      }
+
+      .project-link {
+        display: flex;
+        align-items: center;
+        color: #d1d5db;
+        transition: color 0.3s;
+      }
+
+      .project-card:hover .project-link {
+        color: white;
+      }
+
+      .project-link i {
+        margin-right: 0.5rem;
+      }
+
+      /* Contact Section */
+      #contact {
+        background-color: rgba(1, 1, 27, 0.8);
+      }
+
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+      }
+
+      .contact-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+        background-color: #374151;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.3s;
+        width: 10rem;
+      }
+
+      .contact-card:hover {
+        background-color: #4b5563;
+      }
+
+      .contact-card i {
+        font-size: 2.5rem;
+        color: #d1d5db;
+        margin-bottom: 1rem;
+        transition: color 0.3s;
+      }
+
+      .contact-card:hover i {
+        color: white;
+      }
+
+      .contact-card span {
+        color: #d1d5db;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .contact-card:hover span {
+        color: white;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #0e0e1a;
+        padding: 2rem 0;
+        border-top: 1px solid #4b5563;
+        text-align: center;
+      }
+
+      footer p {
+        color: #d1d5db;
+      }
+
+      /* Section Titles */
+      .section-title {
+        font-size: 2.5rem;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero-content,
+        .about-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+        }
+
+        .contact-links {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .skills-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 640px) {
+        .hero-buttons {
+          flex-direction: row;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <div class="logo">Shafa's Portfolio</div>
+        <ul class="nav-links">
+          <li><button onclick="scrollToSection('hero')">Home</button></li>
+          <li><button onclick="scrollToSection('about')">About</button></li>
+          <li>
+            <button onclick="scrollToSection('experience')">Experience</button>
+          </li>
+          <li><button onclick="scrollToSection('skills')">Skills</button></li>
+          <li>
+            <button onclick="scrollToSection('projects')">Projects</button>
+          </li>
+          <li>
+            <button onclick="scrollToSection('contact')">Contact Me</button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <div class="hero-title">
+              <div>Hi, My name is</div>
+              <div class="name">Fathima Shafa.</div>
+              <div>I am a</div>
+              <div>passionate</div>
+              <div class="typed-text">
+                <span id="typed-element"></span>
+              </div>
+            </div>
+
+            <div class="hero-buttons">
+              <a
+                href="https://cdn.builder.io/o/assets%2Ffead11d773a74808a0ed43cbc03bffc9%2F869f4f37bb4c4565b5fb720c751939de?alt=media&token=7a57bdf3-78a9-4f5b-af7e-42c155210c11&apiKey=fead11d773a74808a0ed43cbc03bffc9"
+                download="Fathima_Shafa_Resume.pdf"
+                class="btn btn-primary"
+              >
+                Download Resume
+              </a>
+              <a
+                href="https://github.com/shafa7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                Visit GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-image">
+            <img
+              src="https://wallpapers.com/images/featured-full/developer-png-9wxnnbpbatv5o2dn.png"
+              alt="Developer illustration"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+          <div class="about-text">
+            I'm a dedicated and creative software developer passionate about
+            turning ideas into interactive digital experiences. With a strong
+            foundation in front-end and back-end development, I strive to build
+            user-friendly and impactful applications.
+          </div>
+          <div class="about-image">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2Ffead11d773a74808a0ed43cbc03bffc9%2F0c40ac75e6a04b9ab8aa30acdbaf3796?format=webp&width=800"
+              alt="Fathima Shafa"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="experience-card">
+          <h3>Software Development Student Intern</h3>
+          <p class="company">Academor • October 2023 to December 2023</p>
+          <p class="description">
+            Developed and maintained web applications using modern technologies.
+            Collaborated with senior developers to implement new features and
+            optimize existing code.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <i class="fab fa-html5"></i>
+            <span>HTML</span>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-css3-alt"></i>
+            <span>CSS</span>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-js-square"></i>
+            <span>JavaScript</span>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-react"></i>
+            <span>React.js</span>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-node-js"></i>
+            <span>Node.js</span>
+          </div>
+          <div class="skill-card">
+            <i class="fas fa-database"></i>
+            <span>SQL</span>
+          </div>
+          <div class="skill-card">
+            <i class="fas fa-database"></i>
+            <span>MySQL</span>
+          </div>
+          <div class="skill-card">
+            <i class="fas fa-robot"></i>
+            <span>GenAI</span>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-python"></i>
+            <span>Python</span>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-java"></i>
+            <span>Java</span>
+          </div>
+          <div class="skill-card">
+            <i class="fas fa-comments"></i>
+            <span>Communication</span>
+          </div>
+          <div class="skill-card">
+            <i class="fas fa-users"></i>
+            <span>Leadership</span>
+          </div>
+          <div class="skill-card">
+            <i class="fas fa-server"></i>
+            <span>DBMS</span>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-microsoft"></i>
+            <span>Microsoft Copilot</span>
+          </div>
+          <div class="skill-card">
+            <i class="fas fa-paint-brush"></i>
+            <span>UI/UX</span>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-google"></i>
+            <span>GCP</span>
+          </div>
+          <div class="skill-card">
+            <i class="fas fa-brain"></i>
+            <span>AI</span>
+          </div>
+          <div class="skill-card">
+            <i class="fas fa-chart-line"></i>
+            <span>ML</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+          <div
+            class="project-card"
+            onclick="window.open('https://github.com/shafa7/Python-Project1', '_blank')"
+          >
+            <div class="project-image">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Ffead11d773a74808a0ed43cbc03bffc9%2Ffb81a0d583264421bb2181470ed5b9b4?format=webp&width=800"
+                alt="Snake Water Gun Game"
+              />
+            </div>
+            <div class="project-content">
+              <h3>Snake Water Gun using Python and Frontend</h3>
+              <p>
+                Snake Water Gun using Python (random module, nested if and
+                frontend)
+              </p>
+              <div class="project-link">
+                <i class="fab fa-github"></i>
+                <span>View Code</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="project-card"
+            onclick="window.open('https://github.com/shafa7/Attendance-Management-system-using-face-recognition-master', '_blank')"
+          >
+            <div class="project-image">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Ffead11d773a74808a0ed43cbc03bffc9%2F86de8d1cdf4248488c9eaff3b9f617cc?format=webp&width=800"
+                alt="Face Recognition Attendance System"
+              />
+            </div>
+            <div class="project-content">
+              <h3>Face based attendance system using python and openCV</h3>
+              <p>Face based attendance system using python and openCV</p>
+              <div class="project-link">
+                <i class="fab fa-github"></i>
+                <span>View Code</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="project-card"
+            onclick="window.open('https://github.com/raisa-10/Drishti-Agent', '_blank')"
+          >
+            <div class="project-image">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Ffead11d773a74808a0ed43cbc03bffc9%2Fdb48a67acd2b4cc6a179d14b1b757b36?format=webp&width=800"
+                alt="Drishti Agent"
+              />
+            </div>
+            <div class="project-content">
+              <h3>Drishti Agent</h3>
+              <p>
+                Project Drishti is an AI-powered crowd management system
+                designed for large gatherings. It uses YOLO and Google Video
+                Intelligence API for real-time anomaly detection, integrated
+                with Vertex AI and Gemini 2.5 Flash for automated incident
+                summaries, and deployed on Google Cloud Run for rapid incident
+                response.
+              </p>
+              <div class="project-link">
+                <i class="fab fa-github"></i>
+                <span>View Code</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="project-card"
+            onclick="window.open('https://github.com/shafa7/Elena_Voice_Assistant', '_blank')"
+          >
+            <div class="project-image">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Ffead11d773a74808a0ed43cbc03bffc9%2F3363b693f6d74a5bba76e92601084f3a?format=webp&width=800"
+                alt="Elena Voice Assistant"
+              />
+            </div>
+            <div class="project-content">
+              <h3>Elena Voice Assistant</h3>
+              <p>AI voice assistant project using python.</p>
+              <div class="project-link">
+                <i class="fab fa-github"></i>
+                <span>View Code</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="contact-links">
+          <a href="mailto:fshafa2004@gmail.com" class="contact-card">
+            <i class="fas fa-envelope"></i>
+            <span>Gmail</span>
+          </a>
+          <a
+            href="https://www.instagram.com/fshafaaa_/?__pwa=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+          >
+            <i class="fab fa-instagram"></i>
+            <span>Instagram</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/fathimashafamajeed"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+          >
+            <i class="fab fa-linkedin"></i>
+            <span>LinkedIn</span>
+          </a>
+          <a
+            href="https://github.com/shafa7"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+          >
+            <i class="fab fa-github"></i>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>Copyright © shafasportfolio | All rights reserved</p>
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scrolling function
+      function scrollToSection(sectionId) {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
+      }
+
+      // Initialize Typed.js when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        // Wait a bit for the script to load
+        setTimeout(() => {
+          if (typeof Typed !== "undefined") {
+            new Typed("#typed-element", {
+              strings: [
+                "Full Stack Developer",
+                "Python Developer",
+                "GenAI Engineer",
+                "Prompt Engineer.",
+              ],
+              typeSpeed: 50,
+              backSpeed: 30,
+              loop: true,
+            });
+          }
+        }, 500);
+      });
+    </script>
+  </body>
+</html>
